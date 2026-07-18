@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Favorite Girl 💗</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: "Trebuchet MS", sans-serif;
+    background: linear-gradient(135deg, #3d1728, #7c304f, #d66b91);
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FLOATING HEARTS */
+
+.background-heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 25px;
+    animation: float 8s linear infinite;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CARD */
+
+.card {
+    width: 90%;
+    max-width: 480px;
+    min-height: 520px;
+    padding: 35px 22px;
+
+    text-align: center;
+
+    border-radius: 35px;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none;
+}
+
+/* DECORATIONS */
+
+.stars {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 22px;
+}
+
+.stars2 {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 22px;
+}
+
+.bear {
+    font-size: 75px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+h1 {
+    font-size: clamp(28px, 8vw, 42px);
+    margin: 12px 0;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.question {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    padding: 16px 30px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.25s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#yes {
+    background: #ff82ac;
+    color: white;
+    box-shadow: 0 5px 20px rgba(255, 100, 160, 0.5);
+}
+
+#yes:hover {
+    transform: scale(1.1);
+}
+
+/* NO BUTTON */
+
+#no {
+    background: white;
+    color: #7c304f;
+
+    position: fixed;
+
+    z-index: 20;
+
+    /* Starting position */
+    left: 50%;
+    top: 78%;
+
+    transform: translate(-50%, -50%);
+}
+
+/* ENVELOPE */
+
+.envelope {
+    font-size: 90px;
+    cursor: pointer;
+    animation: wiggle 2s infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-5deg);
+    }
+
+    75% {
+        transform: rotate(5deg);
+    }
+}
+
+/* LOVE MESSAGE */
+
+.love-message {
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.love-message p {
+    font-size: 19px;
+}
+
+.big-love {
+    font-size: 40px;
+    margin-top: 15px;
+}
+
+/* SPARKLES */
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    animation: sparkleAnimation 1.2s ease-out forwards;
+    font-size: 25px;
+}
+
+@keyframes sparkleAnimation {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(2) translateY(-50px);
+        opacity: 0;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- QUESTION PAGE -->
+
+<div class="card" id="questionPage">
+
+```
+<div class="stars">
+    ✦ ✧
+</div>
+
+<div class="stars2">
+    ✧ ✦
+</div>
+
+<div class="bear">
+    🧸
+</div>
+
+<h1>
+    Hey, beautiful...
+</h1>
+
+<p>
+    I have something very important to ask you...
+</p>
+
+<div class="question">
+    Will you be my girlfriend? 💗
+</div>
+
+<p>
+    Think carefully... 👀
+</p>
+
+<button id="yes" onclick="sayYes()">
+    YES 💞
+</button>
+
+<button id="no">
+    NO 😭
+</button>
+```
+
+</div>
+
+<!-- YES PAGE -->
+
+<div class="card hidden" id="yesPage">
+
+```
+<div class="stars">
+    ✦ ✧
+</div>
+
+<div class="stars2">
+    ✧ ✦
+</div>
+
+<div class="bear">
+    🧸💗
+</div>
+
+<h1>
+    YAYYYYY 😭💞
+</h1>
+
+<p>
+    You said yes...
+</p>
+
+<p>
+    So you're officially my girlfriend now 🥺💗
+</p>
+
+<div class="envelope" onclick="openLetter()">
+    💌
+</div>
+
+<p>
+    Tap the letter 💗
+</p>
+```
+
+</div>
+
+<!-- LOVE LETTER PAGE -->
+
+<div class="card hidden" id="letterPage">
+
+```
+<div class="love-message">
+
+    <div class="bear">
+        🐻💗
+    </div>
+
+    <h1>
+        My girlfriend now 💞
+    </h1>
+
+    <p>
+        I don't even know how to explain how happy I am right now 😭💗
+    </p>
+
+    <p>
+        You are so special to me, and I feel so lucky that I get to call you mine now.
+    </p>
+
+    <p>
+        So congratulations...
+        <br><br>
+        you're officially stuck with me now 😌💞
+    </p>
+
+    <div class="big-love">
+        💗 💕 💞 💖 💘
+    </div>
+
+</div>
+```
+
+</div>
+
+<script>
+
+/* FLOATING HEARTS */
+
+const heartEmojis = [
+    "💗",
+    "💖",
+    "💕",
+    "💞",
+    "💘",
+    "✨",
+    "🌸"
+];
+
+function createBackgroundHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "background-heart";
+
+    heart.innerHTML =
+        heartEmojis[
+            Math.floor(
+                Math.random() * heartEmojis.length
+            )
+        ];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createBackgroundHeart, 400);
+
+
+/* SPARKLES */
+
+document.addEventListener("click", function(event) {
+
+    for (let i = 0; i < 3; i++) {
+
+        const sparkle =
+            document.createElement("div");
+
+        sparkle.className =
+            "sparkle";
+
+        sparkle.innerHTML =
+            ["✨", "💗", "✦"][
+                Math.floor(
+                    Math.random() * 3
+                )
+            ];
+
+        sparkle.style.left =
+            (
+                event.clientX
+                +
+                Math.random() * 40
+                -
+                20
+            ) + "px";
+
+        sparkle.style.top =
+            (
+                event.clientY
+                +
+                Math.random() * 40
+                -
+                20
+            ) + "px";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(function() {
+            sparkle.remove();
+        }, 1200);
+    }
+
+});
+
+
+/* RUNAWAY NO BUTTON */
+
+const noButton =
+    document.getElementById("no");
+
+
+function moveNoButton() {
+
+    const padding = 20;
+
+    const buttonWidth =
+        noButton.offsetWidth;
+
+    const buttonHeight =
+        noButton.offsetHeight;
+
+    const maxX =
+        window.innerWidth
+        -
+        buttonWidth
+        -
+        padding;
+
+    const maxY =
+        window.innerHeight
+        -
+        buttonHeight
+        -
+        padding;
+
+    const randomX =
+        Math.random()
+        *
+        (maxX - padding)
+        +
+        padding;
+
+    const randomY =
+        Math.random()
+        *
+        (maxY - padding)
+        +
+        padding;
+
+    noButton.style.left =
+        randomX + "px";
+
+    noButton.style.top =
+        randomY + "px";
+
+    noButton.style.transform =
+        "none";
+}
+
+
+/* LAPTOP */
+
+noButton.addEventListener(
+    "mouseover",
+    moveNoButton
+);
+
+
+/* PHONE */
+
+noButton.addEventListener(
+    "touchstart",
+    function(event) {
+
+        event.preventDefault();
+
+        moveNoButton();
+    }
+);
+
+
+/* IF SHE SOMEHOW CLICKS IT */
+
+noButton.addEventListener(
+    "click",
+    function(event) {
+
+        event.preventDefault();
+
+        moveNoButton();
+    }
+);
+
+
+/* YES BUTTON */
+
+function sayYes() {
+
+    document.getElementById(
+        "questionPage"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "yesPage"
+    ).classList.remove("hidden");
+
+    noButton.style.display =
+        "none";
+}
+
+
+/* OPEN LOVE LETTER */
+
+function openLetter() {
+
+    document.getElementById(
+        "yesPage"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "letterPage"
+    ).classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
